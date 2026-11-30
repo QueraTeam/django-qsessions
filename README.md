@@ -75,8 +75,11 @@ cached_db), and django-qsessions.
 
 ## Compatibility
 
-- Python: **3.10**, **3.11**, **3.12**, **3.13**, **3.14**
-- Django: **4.2**, **5.0**, **5.1**, **5.2**, **6.0**
+- Python: **3.10**, **3.11**, **3.12**, **3.13**, **3.14**, **3.15**
+- Django: **4.2**, **5.0**, **5.1**, **5.2**, **6.0**, **6.1**
+
+Use a [Python version supported by your Django release](https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django).
+Python 3.15 requires Django 6.1.3 or later.
 
 ## Installation
 
