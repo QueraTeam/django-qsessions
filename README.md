@@ -143,6 +143,27 @@ To enable location detection using GeoIP2, you'll need to follow a few extra ste
     python manage.py download_geoip_db -k mykey
     ```
 
+### Use IPinfo Lite instead (optional)
+
+Install `pip install "django-qsessions[ipinfo]"` and download the
+[IPinfo Lite MMDB](https://ipinfo.io/developers/ipinfo-lite-database).
+Set the path to the uncompressed file in your Django settings:
+
+```python
+QSESSIONS_IPINFO_LITE_PATH = BASE_DIR / "data" / "ipinfo_lite.mmdb"
+```
+
+Lookups run locally. No visitor IP is sent to an API. IPinfo Lite provides
+country and continent data, not city coordinates. For example, for a match
+in Japan, `session.location` returns `"Japan"` and
+`session.location_info["country_code"]` returns `"JP"`. The optional
+`asn`, `as_name` and `as_domain` fields are available when present.
+
+A configured file takes precedence over GeoIP2. An unmatched address returns
+`None`; an unavailable database also raises a warning. Unset this setting to
+restore GeoIP2. Update the Lite file separately from `download_geoip_db`
+and follow IPinfo's attribution and license requirements.
+
 ## Usage
 
 django-qsessions has a custom `Session` model with following extra
@@ -197,7 +218,7 @@ UserAgent(family='Chrome Mobile', major='118', minor='0', patch='0', patch_minor
 ```
 
 
-And if you have configured GeoIP2,
+And if you have configured GeoIP2 or IPinfo Lite,
 you can get location info using `.location` and `.location_info`:
 
 ```python
